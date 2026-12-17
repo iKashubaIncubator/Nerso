@@ -12,4 +12,4 @@ npm run start:files:dev  # terminal 1: Files microservice (TCP 4001)
 npm run start:dev        # terminal 2: API (PORT, default 3000)
 ```
 
-Endpoints: `GET/POST /users`, `GET/DELETE /users/:id`, `POST /files/upload-url`, `GET /files/download-url?key=`.
+Endpoints: `GET/POST /api/users`, `GET/DELETE /api/users/:id`, `POST /api/files/upload-url`, `GET /api/files/download-url?key=`.
