@@ -16,6 +16,7 @@
     "start:files": "nest start files",
     "start:files:dev": "nest start files --watch",
     "start:prod": "node dist/apps/api/main",
+    "start:api:prod": "node dist/apps/api/main",
     "start:files:prod": "node dist/apps/files/main",
     "lint": "oxlint --type-aware apps/ libs/ prisma/",
     "test": "vitest run",
