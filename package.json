@@ -8,8 +8,8 @@
   "type": "module",
   "scripts": {
     "build": "nest build api && nest build files",
-    "build:api": "nest build api",
-    "build:files": "nest build files",
+    "build:api": "prisma generate && nest build api",
+    "build:files": "prisma generate && nest build files",
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\" \"prisma/**/*.ts\"",
     "start:api": "node dist/apps/api/main",
     "start:files": "node dist/apps/files/main",
@@ -27,7 +27,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "prisma db seed",
     "prisma:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "[ ! -f prisma/schema.prisma ] || prisma generate"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
