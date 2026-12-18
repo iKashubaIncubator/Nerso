@@ -93,7 +93,7 @@ Dependency direction: `api → application → domain`, `application → infrast
 - Hexagonal at the edge: `FileStorage` (abstract class = DI token) is the port; `MockFileStorage` is the current adapter and returns fake pre-signed URLs.
 - To go live with AWS: add `S3FileStorage extends FileStorage` (using `@aws-sdk/client-s3` + `@aws-sdk/s3-request-presigner`), read `AWS_REGION`/`S3_BUCKET` through the `envSchema`, and change the one provider line in `files.module.ts`. Handlers, controller and the API stay untouched. Use the default AWS credential chain / IAM role, never keys in code.
 - Object keys are generated server-side (`<uuid>/<sanitised name>`); never use a client path as a key.
-- API surface (via api): `POST /files/upload-url`, `GET /files/download-url?key=`.
+- API surface (via api): `POST /api/v1/files/upload-url`, `GET /api/v1/files/download-url?key=`.
 
 ## Database (Prisma + Postgres)
 
@@ -114,8 +114,9 @@ Dependency direction: `api → application → domain`, `application → infrast
 | --- | --- |
 | Start DB | `npm run db:up` |
 | Migrate / seed | `npm run prisma:migrate` / `npm run prisma:seed` |
-| Run api (watch) | `npm run start:dev` |
-| Run files (watch) | `npm run start:files:dev` |
+| Run api (watch) | `npm run start:dev:api` |
+| Run files (watch) | `npm run start:dev:files` |
+| Run all in Docker | `docker compose up --build` |
 | Build all | `npm run build` |
 | Unit / e2e / lint | `npm test` / `npm run test:e2e` / `npm run lint` |
 

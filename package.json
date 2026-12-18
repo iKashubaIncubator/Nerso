@@ -8,15 +8,13 @@
   "type": "module",
   "scripts": {
     "build": "nest build api && nest build files",
-    "build:api": "nest build api",
-    "build:files": "nest build files",
+    "build:api": "prisma generate && nest build api",
+    "build:files": "prisma generate && nest build files",
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\" \"prisma/**/*.ts\"",
-    "start": "nest start api",
-    "start:dev": "nest start api --watch",
-    "start:files": "nest start files",
-    "start:files:dev": "nest start files --watch",
-    "start:prod": "node dist/apps/api/main",
-    "start:files:prod": "node dist/apps/files/main",
+    "start:api": "node dist/apps/api/main",
+    "start:files": "node dist/apps/files/main",
+    "start:dev:api": "nest start api --watch",
+    "start:dev:files": "nest start files --watch",
     "lint": "oxlint --type-aware apps/ libs/ prisma/",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -29,7 +27,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "prisma db seed",
     "prisma:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "[ ! -f prisma/schema.prisma ] || prisma generate"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
