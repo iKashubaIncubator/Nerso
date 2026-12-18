@@ -1,5 +1,5 @@
 # Local run of the whole backend: `docker compose up --build`
-#   api      http://localhost:3000/api   (host port: PORT from .env, default 3000)
+#   api      http://localhost:3000/api/v1   (host port: PORT from .env, default 3000)
 #   files    TCP 4001, reachable only from the api container
 #   postgres localhost:5433              (`npm run db:up` starts only this one)
 services:

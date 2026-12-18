@@ -14,4 +14,4 @@ npm run start:dev:api    # terminal 2: API (PORT, default 3000)
 
 Or everything in Docker (api + files + Postgres): `docker compose up --build`, then `npm run prisma:migrate` once to create the tables.
 
-Endpoints: `GET/POST /api/users`, `GET/DELETE /api/users/:id`, `POST /api/files/upload-url`, `GET /api/files/download-url?key=`.
+Endpoints: `GET/POST /api/v1/users`, `GET/DELETE /api/v1/users/:id`, `POST /api/v1/files/upload-url`, `GET /api/v1/files/download-url?key=`.
