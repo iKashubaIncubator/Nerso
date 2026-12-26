@@ -1,5 +1,6 @@
+import { ErrorCode } from '@app/contracts';
+import { AppError } from '@app/core';
 import { Prisma } from '@app/database';
-import { ConflictException } from '@nestjs/common';
 import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { User } from '../../domain/user.entity.js';
 import { UsersRepository } from '../../infrastructure/users.repository.js';
@@ -22,7 +23,7 @@ export class CreateUserHandler implements ICommandHandler<
     const data = User.create({ email, name });
 
     if (await this.usersRepository.findByEmail(data.email)) {
-      throw new ConflictException('Email is already in use');
+      throw emailInUse();
     }
 
     try {
@@ -33,9 +34,12 @@ export class CreateUserHandler implements ICommandHandler<
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        throw new ConflictException('Email is already in use');
+        throw emailInUse();
       }
       throw error;
     }
   }
 }
+
+const emailInUse = () =>
+  new AppError(ErrorCode.EmailAlreadyInUse, 'Email is already in use');
