@@ -25,6 +25,16 @@ spec:
            ports:
              - containerPort: PORT_CONTAINER
            env:
+             # Files microservice: the Kubernetes Service created by apps/files/deployment.yaml
+             - name: FILES_HOST
+               value: nerso-files-be
+             - name: FILES_PORT
+               value: "4001"
+             # Auth microservice: the Kubernetes Service created by apps/auth/deployment.yaml
+             - name: AUTH_HOST
+               value: nerso-auth-be
+             - name: AUTH_PORT
+               value: "4002"
              - name: DATABASE_URL
                valueFrom:
                  secretKeyRef:

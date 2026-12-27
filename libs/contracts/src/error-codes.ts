@@ -15,6 +15,7 @@ export const ErrorCode = {
   TooManyRequests: 'TOO_MANY_REQUESTS',
   InternalError: 'INTERNAL_ERROR',
   ServiceUnavailable: 'SERVICE_UNAVAILABLE',
+  NotImplemented: 'NOT_IMPLEMENTED',
 
   // Users
   UserNotFound: 'USER_NOT_FOUND',
@@ -23,6 +24,10 @@ export const ErrorCode = {
   // Files service
   FilesServiceTimeout: 'FILES_SERVICE_TIMEOUT',
   FilesServiceUnavailable: 'FILES_SERVICE_UNAVAILABLE',
+
+  // Auth service
+  AuthServiceTimeout: 'AUTH_SERVICE_TIMEOUT',
+  AuthServiceUnavailable: 'AUTH_SERVICE_UNAVAILABLE',
 } as const;
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

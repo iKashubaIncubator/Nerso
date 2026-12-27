@@ -13,10 +13,14 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, number> = {
   [ErrorCode.TooManyRequests]: 429,
   [ErrorCode.InternalError]: 500,
   [ErrorCode.ServiceUnavailable]: 503,
+  [ErrorCode.NotImplemented]: 501,
 
   [ErrorCode.UserNotFound]: 404,
   [ErrorCode.EmailAlreadyInUse]: 409,
 
   [ErrorCode.FilesServiceTimeout]: 504,
   [ErrorCode.FilesServiceUnavailable]: 503,
+
+  [ErrorCode.AuthServiceTimeout]: 504,
+  [ErrorCode.AuthServiceUnavailable]: 503,
 };

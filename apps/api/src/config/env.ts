@@ -26,6 +26,8 @@ export const envSchema = z.object({
     .pipe(z.array(originSchema)),
   FILES_HOST: z.string().default('127.0.0.1'),
   FILES_PORT: z.coerce.number().int().default(4001),
+  AUTH_HOST: z.string().default('127.0.0.1'),
+  AUTH_PORT: z.coerce.number().int().default(4002),
 });
 
 export type Env = z.infer<typeof envSchema>;

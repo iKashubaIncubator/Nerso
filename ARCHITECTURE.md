@@ -11,6 +11,7 @@ repository layering, split command/query repositories), minus the parts that did
 apps/
   api/            HTTP API (port 3000). Entry: apps/api/src/main.ts
   files/          Files microservice (TCP, port 4001). Entry: apps/files/src/main.ts
+  auth/           Auth microservice (TCP, port 4002). Entry: apps/auth/src/main.ts
 libs/
   config/         @app/config     envConfigModule: env validation shared by the apps
   contracts/      @app/contracts  message patterns, payload types, error codes and the error format
@@ -121,7 +122,13 @@ Nest's default error body is replaced. Every HTTP error, whatever raised it, loo
 - **Contract first**: patterns and payload/response types live in `@app/contracts` (`FilesPattern`, `CreateUploadUrlRequest`, ...).
 - **Caller side** (api): a `*Client` class in `infrastructure/` wraps the `ClientProxy`, calls it through `sendRpc` (timeout, correlation id, errors back as `AppError`), and is the only place that knows the service exists. Each service has its own codes for "timed out" (504) and "unavailable" (503). Controllers/handlers use the client, not `ClientProxy`.
 - **Service side**: `@MessagePattern` controllers are the transport edge, equivalent to HTTP controllers: validate `@Payload({ schema })`, dispatch to the Command/Query bus, no logic.
-- Microservices own their data. The Files service has no DB access to the API's tables; it exchanges ids/keys.
+- **One database for the whole project.** Every service that needs data (api, auth) connects to the same Postgres through `@app/database` with the same `DATABASE_URL`. There is a single `prisma/schema.prisma` and one migration history, applied by `npm run prisma:deploy`. Each service reads and writes only the tables it owns, and talks to the others through contracts, never through their tables. The Files service is stateless and has no `DATABASE_URL`.
+
+### Auth service
+- Same layering as Files (`api/` message patterns → `application/use-cases/` → `infrastructure/`), plus `DatabaseModule` for the shared database.
+- **Placeholders for now:** `auth.ping` (reports that the service is up and reaches the database), `auth.sign-in` and `auth.verify-token` (both answer `NOT_IMPLEMENTED`, 501, on purpose: a stub that signs anyone in would be an open door). Implement them with the `nestjs-auth` skill.
+- API surface (via api): `GET /api/v1/auth/ping`, `POST /api/v1/auth/sign-in`. The API will verify tokens through `AuthClient.verifyToken` from a global guard (`@Public()` opt-out).
+- Auth tables go into `prisma/schema.prisma` and are queried only from `apps/auth`.
 
 ### Files service
 - Hexagonal at the edge: `FileStorage` (abstract class = DI token) is the port; `MockFileStorage` is the current adapter and returns fake pre-signed URLs.
@@ -150,6 +157,7 @@ Nest's default error body is replaced. Every HTTP error, whatever raised it, loo
 | Migrate / seed | `npm run prisma:migrate` / `npm run prisma:seed` |
 | Run api (watch) | `npm run start:dev:api` |
 | Run files (watch) | `npm run start:dev:files` |
+| Run auth (watch) | `npm run start:dev:auth` |
 | Run all in Docker | `docker compose up --build` |
 | Build all | `npm run build` |
 | Unit / e2e / lint | `npm test` / `npm run test:e2e` / `npm run lint` |

@@ -1,6 +1,7 @@
 # Local run of the whole backend: `docker compose up --build`
 #   api      http://localhost:3000/api/v1   (host port: PORT from .env, default 3000)
 #   files    TCP 4001, reachable only from the api container
+#   auth     TCP 4002, reachable only from the api container (same database as the api)
 #   postgres localhost:5433              (`npm run db:up` starts only this one)
 services:
   postgres:
@@ -22,11 +23,23 @@ services:
       args:
         service: files
         port: '4001'
-    # The Dockerfile starts `start:api` by default.
-    command: npm run start:files
     environment:
       FILES_HOST: 0.0.0.0
       FILES_PORT: '4001'
+
+  auth:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        service: auth
+        port: '4002'
+    environment:
+      AUTH_HOST: 0.0.0.0
+      AUTH_PORT: '4002'
+      DATABASE_URL: postgresql://nerso:nerso@postgres:5432/nerso?schema=public
+    depends_on:
+      - postgres
 
   api:
     build:
@@ -41,11 +54,14 @@ services:
       DATABASE_URL: postgresql://nerso:nerso@postgres:5432/nerso?schema=public
       FILES_HOST: files
       FILES_PORT: '4001'
+      AUTH_HOST: auth
+      AUTH_PORT: '4002'
     ports:
       - '${PORT:-3000}:3000'
     depends_on:
       - postgres
       - files
+      - auth
 
 volumes:
   postgres-data:
