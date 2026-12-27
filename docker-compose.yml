@@ -22,8 +22,6 @@ services:
       args:
         service: files
         port: '4001'
-    # The Dockerfile starts `start:api` by default.
-    command: npm run start:files
     environment:
       FILES_HOST: 0.0.0.0
       FILES_PORT: '4001'
