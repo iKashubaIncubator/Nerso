@@ -61,6 +61,9 @@
       "path": "./apps/api/tsconfig.app.json"
     },
     {
+      "path": "./apps/auth/tsconfig.app.json"
+    },
+    {
       "path": "./apps/files/tsconfig.app.json"
     },
     {
