@@ -1,11 +1,13 @@
+import { JsonLogger } from '@app/logger';
 import { NestFactory } from '@nestjs/core';
-import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module.js';
+import { configureApp } from './configure-app.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.setGlobalPrefix('api/v1');
-  app.useGlobalPipes(new StandardSchemaValidationPipe());
+  const app = await NestFactory.create(AppModule, {
+    logger: new JsonLogger('api'),
+  });
+  configureApp(app);
   app.enableShutdownHooks();
   await app.listen(process.env.PORT ?? 3000);
 }

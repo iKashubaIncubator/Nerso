@@ -37,6 +37,7 @@ services:
         port: '3000'
     environment:
       PORT: '3000'
+      CORS_ORIGINS: '${CORS_ORIGINS:-}'
       DATABASE_URL: postgresql://nerso:nerso@postgres:5432/nerso?schema=public
       FILES_HOST: files
       FILES_PORT: '4001'

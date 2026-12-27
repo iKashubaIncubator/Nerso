@@ -1,4 +1,5 @@
-import type { WithPagination } from '@app/common';
+import { ErrorCode } from '@app/contracts';
+import { AppError, type WithPagination } from '@app/core';
 import {
   Body,
   Controller,
@@ -6,7 +7,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  NotFoundException,
   Param,
   Post,
   Query,
@@ -48,7 +48,7 @@ export class UsersController {
     @Param('id', { schema: idSchema }) id: string,
   ): Promise<UserOutputModel> {
     const user = await this.usersQueryRepository.findById(id);
-    if (!user) throw new NotFoundException('User not found');
+    if (!user) throw new AppError(ErrorCode.UserNotFound, 'User not found');
     return user;
   }
 

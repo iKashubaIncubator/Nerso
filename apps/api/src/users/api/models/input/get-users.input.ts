@@ -1,4 +1,4 @@
-import { paginationQuerySchema } from '@app/common';
+import { paginationQuerySchema } from '@app/core';
 import { z } from 'zod';
 
 export const getUsersQuerySchema = paginationQuerySchema.extend({

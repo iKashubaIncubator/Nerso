@@ -1,4 +1,4 @@
-import { ConflictException } from '@nestjs/common';
+import { ErrorCode } from '@app/contracts';
 import { Prisma } from '@app/database';
 import { User } from '../../domain/user.entity.js';
 import type { UsersRepository } from '../../infrastructure/users.repository.js';
@@ -42,7 +42,7 @@ describe('CreateUserHandler', () => {
 
     await expect(
       handler.execute(new CreateUserCommand('a@b.co', 'A')),
-    ).rejects.toBeInstanceOf(ConflictException);
+    ).rejects.toMatchObject({ code: ErrorCode.EmailAlreadyInUse });
     expect(repo.create).not.toHaveBeenCalled();
   });
 
@@ -58,6 +58,6 @@ describe('CreateUserHandler', () => {
 
     await expect(
       handler.execute(new CreateUserCommand('a@b.co', 'A')),
-    ).rejects.toBeInstanceOf(ConflictException);
+    ).rejects.toMatchObject({ code: ErrorCode.EmailAlreadyInUse });
   });
 });
