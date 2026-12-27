@@ -1,5 +1,6 @@
+import { configureMicroservice } from '@app/core';
+import { JsonLogger } from '@app/logger';
 import { NestFactory } from '@nestjs/core';
-import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { Transport, type MicroserviceOptions } from '@nestjs/microservices';
 import { FilesModule } from './files.module.js';
 
@@ -7,6 +8,7 @@ async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(
     FilesModule,
     {
+      logger: new JsonLogger('files'),
       transport: Transport.TCP,
       options: {
         host: process.env.FILES_HOST ?? '127.0.0.1',
@@ -14,7 +16,7 @@ async function bootstrap() {
       },
     },
   );
-  app.useGlobalPipes(new StandardSchemaValidationPipe());
+  configureMicroservice(app);
   app.enableShutdownHooks();
   await app.listen();
 }

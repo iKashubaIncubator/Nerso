@@ -1,4 +1,5 @@
-import { NotFoundException } from '@nestjs/common';
+import { ErrorCode } from '@app/contracts';
+import { AppError } from '@app/core';
 import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { UsersRepository } from '../../infrastructure/users.repository.js';
 
@@ -15,7 +16,7 @@ export class DeleteUserHandler implements ICommandHandler<
 
   async execute({ id }: DeleteUserCommand): Promise<void> {
     if (!(await this.usersRepository.delete(id))) {
-      throw new NotFoundException('User not found');
+      throw new AppError(ErrorCode.UserNotFound, 'User not found');
     }
   }
 }

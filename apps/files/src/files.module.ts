@@ -1,5 +1,5 @@
+import { envConfigModule } from '@app/config';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
 import { CqrsModule } from '@nestjs/cqrs';
 import { FilesController } from './api/files.controller.js';
 import { CreateUploadUrlHandler } from './application/use-cases/create-upload-url.handler.js';
@@ -9,10 +9,7 @@ import { FileStorage } from './infrastructure/file-storage.js';
 import { MockFileStorage } from './infrastructure/mock-file-storage.js';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
-    CqrsModule,
-  ],
+  imports: [envConfigModule(envSchema), CqrsModule],
   controllers: [FilesController],
   providers: [
     CreateUploadUrlHandler,

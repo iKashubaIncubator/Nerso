@@ -1,4 +1,4 @@
-import { getSkip, toPaginated, type WithPagination } from '@app/common';
+import { getSkip, toPaginated, type WithPagination } from '@app/core';
 import { Prisma, PrismaService, type UserRow } from '@app/database';
 import { Injectable } from '@nestjs/common';
 import type { GetUsersQueryModel } from '../api/models/input/get-users.input.js';
